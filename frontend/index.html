@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101114" />
+  <title>PHONE LAB — магазин смартфонов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">ТЕХНОЛОГИИ БЛИЖЕ. ВЫБИРАЙ СВОЙ СМАРТФОН.</div>
+  <header class="header">
+    <a class="logo" href="#home" aria-label="PHONE LAB — главная"><span class="logo-mark">P</span> PHONE<span>LAB</span></a>
+    <nav class="nav"><a href="#catalog">Каталог</a><a href="#benefits">О магазине</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="accountBtn" title="Аккаунт" aria-label="Аккаунт">♙</button>
+      <button class="cart-trigger" id="cartBtn"><span>Корзина</span><b id="cartCount">0</b></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy"><div class="eyebrow"><i></i> НОВОЕ ПОКОЛЕНИЕ УЖЕ ЗДЕСЬ</div><h1>Технологии,<br><em>которые</em> вдохновляют.</h1><p>Находи свой идеальный смартфон. Изучай характеристики, сравнивай модели и выбирай то, что подходит именно тебе.</p><a class="primary-btn" href="#catalog">Смотреть каталог <span>↗</span></a><div class="hero-note"><span class="note-line"></span> SMARTER CHOICE. BETTER LIFE.</div></div>
+      <div class="hero-art"><div class="hero-glow"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-phone phone-back"><div class="camera-stack"><i></i><i></i><i></i></div><div class="phone-logo">P</div></div><div class="hero-phone phone-front"><div class="dynamic-island"></div><div class="screen-time">09:41</div><div class="screen-shape"></div><div class="screen-caption">Beyond<br>the limits.</div></div><div class="floating-tag">DESIGNED<br>FOR YOU <b>✳</b></div></div>
+      <div class="hero-index">01 <span>/</span> 03</div>
+    </section>
+    <section class="catalog section" id="catalog">
+      <div class="section-top"><div><div class="eyebrow"><i></i> ВЫБИРАЙ С УДОВОЛЬСТВИЕМ</div><h2>Найди свой <em>девайс.</em></h2></div><div class="catalog-count"><b id="resultCount">—</b><span>товаров в каталоге</span></div></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск по названию или бренду..."></label><select id="brandFilter" aria-label="Бренд"><option value="">Все бренды</option></select><select id="sortSelect" aria-label="Сортировка"><option value="default">Сначала популярные</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name">По названию</option></select></div>
+      <div id="productGrid" class="product-grid"><div class="loading-state">Загружаем каталог<span>...</span></div></div>
+      <div id="emptyState" class="empty-state hidden"><div>⌕</div><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или фильтры.</p><button class="text-btn" id="resetFilters">Сбросить фильтры ↗</button></div>
+    </section>
+    <section class="benefits section" id="benefits"><div class="benefits-heading"><div class="eyebrow"><i></i> ПОЧЕМУ PHONE LAB</div><h2>Покупка без<br><em>лишнего шума.</em></h2></div><div class="benefit-list"><article><span>01</span><div><h3>Только нужное</h3><p>Удобный каталог с характеристиками, чтобы сравнить и выбрать.</p></div><b>↗</b></article><article><span>02</span><div><h3>Всё под рукой</h3><p>Сохраняй понравившиеся товары в корзине прямо в браузере.</p></div><b>↗</b></article><article><span>03</span><div><h3>Просто и понятно</h3><p>Подробная информация о каждой модели в одном месте.</p></div><b>↗</b></article></div></section>
+  </main>
+  <footer><a class="logo" href="#home"><span class="logo-mark">P</span> PHONE<span>LAB</span></a><span>Технологии ближе.</span><a href="#catalog">Вернуться к каталогу ↑</a></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Корзина"><div class="drawer-head"><div><div class="eyebrow">ТВОЙ ВЫБОР</div><h2>Корзина <span id="drawerCount">(0)</span></h2></div><button class="close-btn" data-close>×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div class="total-row"><span>Итого</span><b id="cartTotal">0 ₽</b></div><button class="primary-btn full" id="checkoutBtn">Оформить <span>↗</span></button><p class="muted small">Корзина сохраняется в этом браузере. Оформление заказов пока не предусмотрено API проекта.</p></div></aside>
+
+  <div class="modal" id="authModal"><button class="close-btn modal-close" data-close>×</button><div class="eyebrow"><i></i> PHONE LAB ACCOUNT</div><h2 id="authTitle">С возвращением.</h2><p class="modal-sub" id="authSubtitle">Войди, чтобы управлять своим аккаунтом.</p><div class="auth-tabs"><button class="active" data-auth-tab="login">Войти</button><button data-auth-tab="register">Регистрация</button></div><form id="authForm" class="form-grid"><div class="field register-only hidden"><label>Имя</label><input name="firstName" autocomplete="given-name"></div><div class="field register-only hidden"><label>Фамилия</label><input name="lastName" autocomplete="family-name"></div><div class="field full-field"><label>Email</label><input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></div><div class="field full-field"><label>Пароль</label><input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов"></div><button class="primary-btn full full-field" type="submit" id="authSubmit">Войти <span>↗</span></button></form><div id="authMessage" class="form-message"></div><div id="profilePanel" class="profile-panel hidden"></div></div>
+
+  <div class="modal product-modal" id="productModal"><button class="close-btn modal-close" data-close>×</button><div id="productDetails"></div></div>
+  <div class="modal admin-modal" id="adminModal"><button class="close-btn modal-close" data-close>×</button><div class="eyebrow"><i></i> УПРАВЛЕНИЕ КАТАЛОГОМ</div><h2 id="adminTitle">Новый <em>товар.</em></h2><form id="productForm" class="form-grid"><div class="field"><label>Бренд *</label><input name="brand" required></div><div class="field"><label>Модель *</label><input name="model" required></div><div class="field full-field"><label>Название товара *</label><input name="title" required></div><div class="field full-field"><label>Описание *</label><textarea name="description" required rows="3"></textarea></div><div class="field"><label>Цена (₽) *</label><input name="price" type="number" min="0" required></div><div class="field"><label>Количество *</label><input name="quantity" type="number" min="0" required value="1"></div><div class="field"><label>Память</label><select name="storage"><option value="">Не указано</option><option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option></select></div><div class="field"><label>Цвет *</label><input name="color" required></div><div class="field"><label>Экран</label><input name="screen"></div><div class="field"><label>Камера</label><input name="camera"></div><div class="field"><label>Батарея</label><input name="battery"></div><div class="field"><label>ОС</label><input name="os"></div><div class="field"><label>Процессор</label><input name="cpu"></div><div class="field"><label>ОЗУ</label><input name="ram"></div><div class="field full-field"><label>Изображения (можно несколько, до 5 МБ каждое)</label><input name="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></div><button class="primary-btn full full-field" type="submit">Сохранить товар <span>↗</span></button></form><div id="adminMessage" class="form-message"></div></div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
